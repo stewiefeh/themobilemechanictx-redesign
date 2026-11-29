@@ -485,3 +485,24 @@ h2 em { font-style: normal; color: var(--signal); }
 .built-by { margin-top: .9rem; font-size: .8rem; color: #8a9196; }
 .built-by a { color: #8a9196; text-decoration: underline; text-underline-offset: 3px; }
 .built-by a:hover { color: var(--signal); }
+
+/* ---------- faq ---------- */
+.faq-table { margin-top: 2.5rem; border-top: 2px solid var(--signal); }
+.faq-row {
+  display: grid; grid-template-columns: minmax(14rem, .55fr) 1fr;
+  gap: 1rem 2.5rem; padding-block: 1.35rem;
+  border-bottom: 1px solid var(--line-dark); position: relative;
+}
+.faq-row::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: -1px;
+  width: 0; background: var(--signal);
+  transition: width .2s ease;
+}
+.faq-row:hover::before { width: 6px; }
+.faq-q {
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  line-height: 1.2; letter-spacing: .01em;
+}
+.faq-a { color: var(--steel); max-width: 46rem; align-self: center; }
+@media (max-width: 720px) { .faq-row { grid-template-columns: 1fr; gap: .3rem; } }
