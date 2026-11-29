@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://stewiefeh.github.io/themobilemechanictx-redesign/sitemap.xml
+Sitemap: https://themobilemechanictx.com/sitemap.xml
