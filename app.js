@@ -2,6 +2,17 @@
 (function () {
   "use strict";
 
+  /* buttery smooth scrolling (Lenis). Skipped when the visitor prefers
+     reduced motion; falls back to native smooth scroll if it fails to load. */
+  var reduced = window.matchMedia
+    && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var lenis = null;
+  if (!reduced && typeof window.Lenis === "function") {
+    lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true });
+    var rafLoop = function (t) { lenis.raf(t); requestAnimationFrame(rafLoop); };
+    requestAnimationFrame(rafLoop);
+  }
+
   /* footer year */
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -31,6 +42,23 @@
       }
     });
   }
+
+  /* smooth anchor navigation: every in-page link glides instead of jumps */
+  var anchors = document.querySelectorAll('a[href^="#"]');
+  Array.prototype.forEach.call(anchors, function (a) {
+    a.addEventListener("click", function (e) {
+      var id = a.getAttribute("href");
+      if (!id || id === "#") return;
+      var target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      if (lenis) {
+        lenis.scrollTo(target, { offset: -84, duration: 1.2 });
+      } else {
+        target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+      }
+    });
+  });
 
   /* entrance motion: elements are always visible; when one approaches the
      viewport it plays a short fade-up. Nothing is ever hidden by default,
@@ -72,12 +100,14 @@
       show(i);
       lightbox.classList.add("open");
       document.body.style.overflow = "hidden";
+      if (lenis) lenis.stop();
       var close = lightbox.querySelector(".lb-close");
       if (close) close.focus();
     }
     function closeLb() {
       lightbox.classList.remove("open");
       document.body.style.overflow = "";
+      if (lenis) lenis.start();
     }
     function stepLb(d) { show(current + d); }
 
