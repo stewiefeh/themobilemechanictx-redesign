@@ -363,11 +363,11 @@ h2 em { font-style: normal; color: var(--signal); }
 .shop-copy h2 { max-width: 12ch; }
 
 .shop-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.shop-photos figure { display: flex; flex-direction: column; min-width: 0; }
-.shop-photos figure:not(.tall) img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
-.shop-photos .tall img { width: 100%; flex: 1 1 auto; min-height: 0; object-fit: cover; }
+.shop-photos figure { display: flex; flex-direction: column; min-width: 0; margin: 0; }
+.shop-photos .ph { position: relative; aspect-ratio: 3 / 4; }
+.shop-photos .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .shop-photos .tall { grid-row: span 2; }
-.shop-photos figure { margin: 0; }
+.shop-photos .tall .ph { flex: 1 1 0; min-height: 0; aspect-ratio: auto; }
 .shop-photos figcaption {
   font-size: .8rem; color: var(--steel-dark); margin-top: .35rem; flex: none;
 }
