@@ -314,11 +314,12 @@ h2 em { font-style: normal; color: var(--signal); }
   position: relative;
 }
 .service-row::before {
-  content: ""; position: absolute; left: 0; top: 0; bottom: -1px;
-  width: 0; background: var(--signal);
-  transition: width .2s ease;
+  content: ""; position: absolute; right: 100%; top: 0; bottom: -1px;
+  width: 6px; background: var(--signal);
+  transform: scaleX(0); transform-origin: right center;
+  transition: transform .2s ease;
 }
-.service-row:hover::before { width: 6px; }
+.service-row:hover::before { transform: scaleX(1); }
 .service-name {
   font-family: var(--display); font-weight: 700;
   font-size: clamp(1.5rem, 2.6vw, 2.1rem);
@@ -501,11 +502,12 @@ h2 em { font-style: normal; color: var(--signal); }
   border-bottom: 1px solid var(--line-dark); position: relative;
 }
 .faq-row::before {
-  content: ""; position: absolute; left: 0; top: 0; bottom: -1px;
-  width: 0; background: var(--signal);
-  transition: width .2s ease;
+  content: ""; position: absolute; right: 100%; top: 0; bottom: -1px;
+  width: 6px; background: var(--signal);
+  transform: scaleX(0); transform-origin: right center;
+  transition: transform .2s ease;
 }
-.faq-row:hover::before { width: 6px; }
+.faq-row:hover::before { transform: scaleX(1); }
 .faq-q {
   font-family: var(--display); font-weight: 700;
   font-size: clamp(1.15rem, 2vw, 1.5rem);
